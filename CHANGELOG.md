@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.2]
+
+### Dependencies
+
+- [`51b0b72`](https://github.com/nimuo/tebiki/commit/51b0b725f30cfa2ce55862c6f783d0cd0e1bd08d) Update `nimuo` to `1.0.1` for faster lossless PNG encoding. Menu PNGs may be larger.
+
 ## [0.2.1]
 
 ### Enhancements
