@@ -8,4 +8,4 @@ license = "MIT"
 repository = "https://github.com/nimuo/tebiki"
 
 [dependencies]
-nimuo = { version = "1.0.0" }
+nimuo = { version = "1.0.1" }
