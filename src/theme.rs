@@ -20,7 +20,6 @@ pub(crate) struct Palette {
     pub(crate) secondary: Color,
     pub(crate) accent: Color,
     pub(crate) accent_background: Color,
-    pub(crate) border: Color,
 }
 
 impl From<Theme> for Palette {
@@ -28,9 +27,9 @@ impl From<Theme> for Palette {
         match theme {
             Theme::Light => Self {
                 background: [rgb(0xffd9e6), rgb(0xffeee4), rgb(0xdcd6ff)],
-                aurora: [rgb(0xffabd5), rgb(0xffdec4), rgb(0xc6b3ff), rgb(0x92dcff)],
-                glow: rgba(0x8ef5fffa),
-                highlight: rgba(0xfffcf4ed),
+                aurora: [rgb(0xffadbd), rgb(0xffd7bd), rgb(0xacaffb), rgb(0x79d5ff)],
+                glow: rgba(0xbff9ffd9),
+                highlight: rgba(0xfffdf2ed),
                 shadow: rgba(0x7343652e),
                 overlay: rgba(0xfff9f6ad),
                 acrylic: [rgba(0xffffffac), rgba(0xeff8ff69), rgba(0xfff2fd87)],
@@ -39,13 +38,12 @@ impl From<Theme> for Palette {
                 secondary: rgb(0x383642),
                 accent: rgb(0x98506d),
                 accent_background: rgb(0xfdf0f5),
-                border: rgba(0xffffff99),
             },
             Theme::Dark => Self {
                 background: [rgb(0x593249), rgb(0x292038), rgb(0x1c2949)],
-                aurora: [rgb(0x100e22), rgb(0x542346), rgb(0x39276e), rgb(0x123f63)],
-                glow: rgba(0x236587cc),
-                highlight: rgba(0xffccf34a),
+                aurora: [rgb(0x20152f), rgb(0x432644), rgb(0x252352), rgb(0x10395b)],
+                glow: rgba(0x67c8f0bd),
+                highlight: rgba(0xe4d6ff84),
                 shadow: rgba(0x09061755),
                 overlay: rgba(0x191628b8),
                 acrylic: [rgba(0x302a40d0), rgba(0x181b30a8), rgba(0x281c34bc)],
@@ -54,7 +52,6 @@ impl From<Theme> for Palette {
                 secondary: rgb(0xd9d7e1),
                 accent: rgb(0xf2a7c3),
                 accent_background: rgb(0x332830),
-                border: rgba(0xffe3f324),
             },
         }
     }

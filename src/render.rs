@@ -37,7 +37,6 @@ impl IntoElement for Menu {
         let header_icon = icon_row(icon, 48, 12, palette.primary);
         let has_text = !title.is_empty() || !subtitle.is_empty();
         let has_header = has_text || header_icon.is_some();
-        let mut has_body = has_header || !commands.is_empty();
         if has_header {
             let header = view()
                 .gap(4)
@@ -87,7 +86,6 @@ impl IntoElement for Menu {
             if commands.is_empty() {
                 continue;
             }
-            has_body = true;
             let heading = (!name.is_empty()).then(|| {
                 text(name)
                     .font_size(20)
@@ -106,23 +104,19 @@ impl IntoElement for Menu {
         }
 
         let menu = menu.when(!footer.trim().is_empty(), |menu| {
-            let footer = view()
-                .when(has_body, |footer| {
-                    footer.border_top(1).border_color(palette.border)
-                })
-                .child(shadowed_text(
-                    || {
-                        text(&footer)
-                            .w(percent(100))
-                            .text_align(TextAlign::Center)
-                            .font_size(14)
-                            .line_height(21)
-                            .text_color(palette.secondary)
-                    },
-                    1,
-                    3.,
-                    rgba(0x0000001f),
-                ));
+            let footer = view().child(shadowed_text(
+                || {
+                    text(&footer)
+                        .w(percent(100))
+                        .text_align(TextAlign::Center)
+                        .font_size(14)
+                        .line_height(21)
+                        .text_color(palette.secondary)
+                },
+                1,
+                3.,
+                rgba(0x0000001f),
+            ));
             menu.child(footer.px(16).py(12))
         });
         backdrop(background, &palette).child(menu).into_element()
@@ -148,30 +142,67 @@ fn backdrop(background: Option<Background>, palette: &Palette) -> View {
     let root = view().w(percent(100)).min_w(0).clip(true);
     match background {
         None => {
+            use skia::gradient::{Colors, Gradient, Interpolation, shaders};
+
             let glow = palette.glow;
-            let highlight = palette.highlight;
-            let clear = highlight.with_a(0);
-            root.bg_linear(130, palette.aurora)
-                .child(
-                    view()
-                        .position(Position::Absolute)
-                        .top(0)
-                        .right(0)
-                        .w(percent(86))
-                        .aspect_ratio(1)
-                        .bg_radial([glow, glow.with_a(0), glow.with_a(0)]),
-                )
-                .child(
-                    view()
-                        .position(Position::Absolute)
-                        .top(0)
-                        .left(0)
-                        .size_full()
-                        .bg_linear(
-                            47,
-                            [clear, clear, highlight, clear, clear, clear, clear, clear],
-                        ),
-                )
+            let light = palette.highlight;
+            let clear = light.with_a(0);
+            root.bg_linear(120, palette.aurora).child(
+                nimuo::canvas(move |canvas, rect| {
+                    canvas.save();
+                    canvas.translate((rect.left, rect.top));
+                    canvas.scale((rect.width(), rect.height()));
+                    let radial = |center: (f32, f32), radius, stops: &[(f32, Color)]| {
+                        let (positions, colors) = stops
+                            .iter()
+                            .map(|&(position, c)| {
+                                let color = skia::Color::from_argb(c.a(), c.r(), c.g(), c.b());
+                                (position, skia::Color4f::from(color))
+                            })
+                            .unzip::<_, _, Vec<_>, Vec<_>>();
+                        let gradient = Gradient::new(
+                            Colors::new(&colors, Some(&positions), skia::TileMode::Clamp, None),
+                            Interpolation::default(),
+                        );
+                        if let Some(shader) =
+                            shaders::radial_gradient((center, radius), &gradient, None)
+                        {
+                            canvas.draw_rect(
+                                skia::Rect::from_wh(1., 1.),
+                                skia::Paint::default().set_shader(shader),
+                            );
+                        }
+                    };
+                    radial(
+                        (0.78, 0.05),
+                        0.52,
+                        &[
+                            (0., glow),
+                            (0.42, glow.with_a(glow.a() / 2)),
+                            (1., glow.with_a(0)),
+                        ],
+                    );
+                    radial(
+                        (-0.55, -0.72),
+                        1.7,
+                        &[
+                            (0., clear),
+                            (0.68, clear),
+                            (0.84, light.with_a(light.a() / 3)),
+                            (0.9, light),
+                            (0.91, clear),
+                            (0.935, light.with_a(light.a() / 5)),
+                            (0.943, clear),
+                            (1., clear),
+                        ],
+                    );
+                    canvas.restore();
+                })
+                .position(Position::Absolute)
+                .top(0)
+                .left(0)
+                .size_full(),
+            )
         }
         Some(Background::Solid(color)) => root.bg(color),
         Some(Background::Linear { angle, colors }) => root.bg_linear(angle, colors),
@@ -289,8 +320,8 @@ fn command_item(
         heading = heading.child(
             text(name)
                 .min_w(0)
-                .font_size(16)
-                .line_height(24)
+                .font_size(18)
+                .line_height(26)
                 .font_weight(FontWeight::SemiBold)
                 .text_color(palette.primary),
         );
@@ -306,8 +337,8 @@ fn command_item(
                 .bg(palette.accent_background)
                 .child(
                     text(alias)
-                        .font_size(12)
-                        .line_height(18)
+                        .font_size(13)
+                        .line_height(20)
                         .font_weight(FontWeight::Medium)
                         .text_color(palette.accent),
                 ),
@@ -317,13 +348,13 @@ fn command_item(
     let has_content = has_heading || !description.is_empty();
     let content = |column: View| {
         column
-            .gap(4)
+            .gap(6)
             .when(has_heading, |column| column.child(heading))
             .when(!description.is_empty(), |column| {
                 column.child(
                     text(description)
-                        .font_size(14)
-                        .line_height(21)
+                        .font_size(15)
+                        .line_height(23)
                         .text_color(palette.secondary),
                 )
             })
