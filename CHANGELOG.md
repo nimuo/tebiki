@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.0]
+
+### New Features
+
+- [``](https://github.com/nimuo/tebiki/commit/undefined) Bundle Nunito, Nunito Sans, and a Noto Sans SC subset so `Menu::render()` can render English and common Chinese characters without installed fonts. Use `tebiki::fonts()` to reuse these fonts in custom Nimuo layouts.
+
+### Enhancements
+
+- [``](https://github.com/nimuo/tebiki/commit/undefined) Use solid light and dark backgrounds, bordered cards, and more compact typography. Separate the footer from preceding content with a divider.
+
 ## [0.2.2]
 
 ### Dependencies
