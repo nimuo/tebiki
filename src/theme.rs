@@ -1,4 +1,4 @@
-use nimuo::{Color, rgb, rgba};
+use nimuo::{Color, rgb};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Theme {
@@ -8,50 +8,35 @@ pub enum Theme {
 }
 
 pub(crate) struct Palette {
-    pub(crate) background: [Color; 3],
-    pub(crate) aurora: [Color; 4],
-    pub(crate) glow: Color,
-    pub(crate) highlight: Color,
-    pub(crate) shadow: Color,
-    pub(crate) overlay: Color,
-    pub(crate) acrylic: [Color; 3],
-    pub(crate) panel_border: Color,
+    pub(crate) background: Color,
+    pub(crate) surface: Color,
     pub(crate) primary: Color,
     pub(crate) secondary: Color,
     pub(crate) accent: Color,
     pub(crate) accent_background: Color,
+    pub(crate) border: Color,
 }
 
 impl From<Theme> for Palette {
     fn from(theme: Theme) -> Self {
         match theme {
             Theme::Light => Self {
-                background: [rgb(0xffd9e6), rgb(0xffeee4), rgb(0xdcd6ff)],
-                aurora: [rgb(0xffadbd), rgb(0xffd7bd), rgb(0xacaffb), rgb(0x79d5ff)],
-                glow: rgba(0xbff9ffd9),
-                highlight: rgba(0xfffdf2ed),
-                shadow: rgba(0x7343652e),
-                overlay: rgba(0xfff9f6ad),
-                acrylic: [rgba(0xffffffac), rgba(0xeff8ff69), rgba(0xfff2fd87)],
-                panel_border: rgba(0xf5fdffed),
+                background: rgb(0xfafafa),
+                surface: rgb(0xffffff),
                 primary: rgb(0x242428),
-                secondary: rgb(0x383642),
+                secondary: rgb(0x62626c),
                 accent: rgb(0x98506d),
                 accent_background: rgb(0xfdf0f5),
+                border: rgb(0xe4e4e7),
             },
             Theme::Dark => Self {
-                background: [rgb(0x593249), rgb(0x292038), rgb(0x1c2949)],
-                aurora: [rgb(0x20152f), rgb(0x432644), rgb(0x252352), rgb(0x10395b)],
-                glow: rgba(0x67c8f0bd),
-                highlight: rgba(0xe4d6ff84),
-                shadow: rgba(0x09061755),
-                overlay: rgba(0x191628b8),
-                acrylic: [rgba(0x302a40d0), rgba(0x181b30a8), rgba(0x281c34bc)],
-                panel_border: rgba(0xd5eaff45),
+                background: rgb(0x18181b),
+                surface: rgb(0x222225),
                 primary: rgb(0xf4f4f5),
-                secondary: rgb(0xd9d7e1),
+                secondary: rgb(0xc4c4cc),
                 accent: rgb(0xf2a7c3),
                 accent_background: rgb(0x332830),
+                border: rgb(0x36363b),
             },
         }
     }

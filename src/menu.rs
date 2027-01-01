@@ -1,4 +1,4 @@
-use crate::{Background, Command, Group, Icon, Image, Result, Theme};
+use crate::{Background, Command, Group, Icon, Image, Result, Theme, fonts};
 
 pub fn menu() -> Menu {
     Menu::default()
@@ -74,6 +74,7 @@ impl Menu {
     }
 
     pub fn render(self) -> Result<Image> {
-        nimuo::render(self, (800, nimuo::auto()))
+        let options = nimuo::RenderOptions::from((800, nimuo::auto())).fonts(&fonts()?);
+        nimuo::render(self, options)
     }
 }

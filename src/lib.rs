@@ -6,6 +6,9 @@ pub use background::Background;
 mod command;
 pub use command::{Command, command};
 
+mod font;
+pub use font::fonts;
+
 mod group;
 pub use group::{Group, group};
 
