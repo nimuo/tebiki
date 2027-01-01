@@ -1,0 +1,11 @@
+[package]
+name = "tebiki"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+description = "A Rust library for rendering bot command menus with Nimuo"
+license = "MIT"
+repository = "https://github.com/nimuo/tebiki"
+
+[dependencies]
+nimuo = { version = "1.0.0" }
